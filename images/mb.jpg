@@ -1,0 +1,300 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+<title>Welcome to Softlink Systems</title>
+<link type="text/css" rel="stylesheet" href="css/style.css">
+<script src="Scripts/AC_RunActiveContent.js" type="text/javascript"></script>
+
+<script type="text/javascript" src="js/jquery-1.2.6.min.js"></script>
+
+<script type="text/javascript">
+
+/*** 
+    Simple jQuery Slideshow Script
+    Released by Jon Raasch (jonraasch.com) under FreeBSD license: free to use or modify, not responsible for anything, etc.  Please link out to me if you like it :)
+***/
+
+function slideSwitch() {
+    var $active = $('#slideshow IMG.active');
+
+    if ( $active.length == 0 ) $active = $('#slideshow IMG:last');
+
+    // use this to pull the images in the order they appear in the markup
+    var $next =  $active.next().length ? $active.next()
+        : $('#slideshow IMG:first');
+
+    // uncomment the 3 lines below to pull the images in random order
+    
+    // var $sibs  = $active.siblings();
+    // var rndNum = Math.floor(Math.random() * $sibs.length );
+    // var $next  = $( $sibs[ rndNum ] );
+
+
+    $active.addClass('last-active');
+
+    $next.css({opacity: 0.0})
+        .addClass('active')
+        .animate({opacity: 1.0}, 1000, function() {
+            $active.removeClass('active last-active');
+        });
+}
+
+$(function() {
+    setInterval( "slideSwitch()", 2700 );
+});
+
+</script>
+
+<style type="text/css">
+
+/*** set the width and height to match your images **/
+
+#slideshow {
+    position:relative;
+    height:95px;
+}
+
+#slideshow IMG {
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:8;
+    opacity:0.0;
+}
+
+#slideshow IMG.active {
+    z-index:10;
+    opacity:1.0;
+}
+
+#slideshow IMG.last-active {
+    z-index:9;
+}
+
+</style>
+<SCRIPT 
+src="js/jquery.js" 
+type=text/javascript></SCRIPT>
+
+<SCRIPT 
+src="js/jquery.global.js" 
+type=text/javascript></SCRIPT>
+
+<SCRIPT 
+src="js/jquery.jcarousel.js" 
+type=text/javascript>
+</SCRIPT>
+
+</head>
+<body>
+<div class="wrapper">
+    
+    	<!--Header Starts Here-->  
+        <div class="header">
+        
+            <div class="logo">
+            <img src="images/logo.jpg">
+            </div>
+            
+            
+            <div class="top_link">
+                <img src="images/contact_img_topy.jpg" />
+                
+                </div>
+                <div class="fb">
+<iframe src="//www.facebook.com/plugins/like.php?href=http%3A%2F%2Fwww.facebook.com%2Fpages%2FSoftlink-Systems%2F368284666526793%3Fsk%3Dinfo&amp;send=false&amp;layout=button_count&amp;width=100&amp;show_faces=false&amp;action=like&amp;colorscheme=light&amp;font=arial&amp;height=21" scrolling="no" frameborder="0" style="border:none; overflow:hidden; width:100px; height:21px;" allowTransparency="true"></iframe>                </div>
+                
+                
+                
+                
+             <!--Menu Starts Here-->    
+            <div class="mainmenu">
+                <ul>
+                    <li>
+                    <a class="current" href="index.html">HOME</a>
+                    </li>
+                    <li>
+                    <a href="about_us.html">ABOUT US</a>
+                    </li>
+                    
+                    <li>
+                    <a href="solutions.html">SOFTWARE SOLUTIONS</a>
+                    </li>
+                    <li>
+                    <a href="products.html">PRODUCTS</a>
+                    </li>
+                    <li>
+                    <a style="background:none;" href="contact_us.html">CONTACT US</a>
+                    </li>
+                </ul>
+            </div>
+            <!--Menu Ends Here-->  
+            
+        </div>
+        <!--Header Ends Here-->  
+        
+     <!--Banner Starts Here-->   
+    <div class="banner">
+      <script type="text/javascript">
+AC_FL_RunContent( 'codebase','http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=9,0,28,0','width','958','height','224','src','images/banner','quality','high','pluginspage','http://www.adobe.com/shockwave/download/download.cgi?P1_Prod_Version=ShockwaveFlash','scale','exactfit','movie','images/banner' ); //end AC code
+</script><noscript><object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=9,0,28,0" width="958" height="224">
+      <param name="movie" value="images/banner.swf" />
+        <param name="quality" value="high" /><param name="SCALE" value="exactfit" />
+        <embed src="images/banner.swf" width="958" height="224" quality="high" pluginspage="http://www.adobe.com/shockwave/download/download.cgi?P1_Prod_Version=ShockwaveFlash" type="application/x-shockwave-flash" scale="exactfit"></embed>
+      </object>
+    </noscript></div>
+<!--Banner Ends Here--> 
+    
+    <!--Content Starts Here--> 
+    <div class="content_box">
+   	  <div class="cont_left">
+       	  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+              <td><img src="images/solution_icon.png" /> <span class="title_black">Software</span> <span class="title_red">Solutions</span></td>
+            </tr>
+            <tr>
+                <td><div class="line"></div></td>
+            </tr>
+            <tr>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td align="center" valign="top"><div style="border:3px solid #d6d6d6; ">
+              	<div id="slideshow">
+                    <img src="images/tally_logo.jpg" alt="Slideshow Image 1" class="active"/ >
+                    <img src="images/spearmail_logo.jpg" alt="Slideshow Image 2"/>
+                    <img src="images/smartcredit_logo.jpg" alt="Slideshow Image 3"/>
+                    <img src="images/paypro_logo.jpg" alt="Slideshow Image 4"/>
+                    <img src="images/hotelpro_logo.jpg" alt="Slideshow Image 5"/>
+                    <img src="images/quickheal_logo.jpg" alt="Slideshow Image 6"/>                </div>
+
+              </div></td>
+            </tr>
+            <tr>
+              <td height="60" >&nbsp;</td>
+            </tr>
+            <tr>
+              <td><img src="images/deal_icon.png" /> <span class="title_black">We</span> <span class="title_red">Deal In</span></td>
+            </tr>
+            <tr>
+              <td><div class="line"></div></td>
+            </tr>
+            <tr>
+              <td height="120" align="center">
+              <div style="border:3px solid #d6d6d6; height:83px; padding-top:10px;">
+              <DIV class=divCarousel-1> 
+                                        <UL>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/1.jpg"  border="0" ></A></LI>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/2.jpg"  border="0" ></A></LI>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/3.jpg"  border="0" ></A></LI>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/4.jpg"  border="0" ></A></LI>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/5.jpg"  border="0" ></A></LI>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/6.jpg"  border="0" ></A></LI>
+										  <LI><A href="products.html"><IMG src="images/we_deal_in/7.jpg"  border="0" ></A></LI>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/8.jpg"  border="0" ></A></LI>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/9.jpg"  border="0" ></A></LI>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/10.jpg"  border="0" ></A></LI>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/11.jpg"  border="0" ></A></LI>
+                                          <LI><A href="products.html"><IMG src="images/we_deal_in/12.jpg"  border="0" ></A></LI>
+										  <LI><A href="products.html"><IMG src="images/we_deal_in/13.jpg"  border="0" ></A></LI>
+										  <LI><A href="products.html"><IMG src="images/we_deal_in/14.jpg"  border="0" ></A></LI>
+                                        </UL>
+                                      </DIV>
+              </div>
+              </td>
+            </tr>
+          </table>
+      </div>
+        
+        <div class="cont_middle_shade"><img src="images/cont_middle_shade.jpg" /></div>
+        
+        <div class="cont_right">
+          <table width="100%" border="0" cellspacing="0" cellpadding="0">
+            <tr>
+              <td><span class="title_black">Welcome to</span> <span class="title_red">Softlink Systems</span></td>
+            </tr>
+            <tr>
+              <td><div class="line"></div></td>
+            </tr>
+            <tr>
+              <td height="6"></td>
+            </tr>
+            <tr>
+              <td><p>Softlink Systems since its inception 10 years ago has been focusing on providing IT services &amp; products beneficial to clients  using our domain knowledge &amp; expertise. <br />
+                  <br />
+                  Today, the health and viability of most businesses is heavily dependent on the strength, planning, security and robustness of their information technology (IT) infrastructure.<br />
+                  <br />
+                  As a result, IT has become a high-priority issue in executive suites and corporate boardrooms, driving top management to provide proactive  efforts that will ensure adequate IT security and availability. And create an operating environment that effectively manages and mitigates risk.</p>
+              </td>
+            </tr>
+            <tr>
+              <td>&nbsp;</td>
+            </tr>
+            <tr>
+              <td><img src="images/service_icon.png" /> <span class="title_black">Our</span> <span class="title_red">Services</span></td>
+            </tr>
+            <tr>
+              <td><div class="line"></div></td>
+            </tr>
+            <tr>
+              <td><table width="100%" border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td valign="top"><div class="listmenu">
+                            	<ul>
+                                	<li><a href="annual_contract.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Annual Maintenance Contract</a></li>
+                                    
+                                  <li><a href="manpower.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Manpower</a></li>
+                                    <li><a href="desktop_services.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Desktop &amp; Laptop Services</a></li>
+                                    <li><a href="server_admin.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Server OS Management & Admin</a></li>
+                                    
+                                </ul>
+                            
+             </div></td>
+                  <td valign="top"><div class="listmenu">
+                            	<ul>
+                                	
+                                  <li><a href="mail_admin.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Mail Administration</a></li>
+                                    <li><a href="anti_virus_admin.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Anti Virus Administration</a></li>
+                                    <li><a href="network_admin.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Network Administration</a></li>
+                                     <li><a href="sales_product.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Sales of New Products</a></li>
+                                    
+                                </ul>
+                            
+             </div></td>
+                  <td valign="top"><div class="listmenu">
+                            	<ul>
+                                	<li><a href="structure_cabling.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Structure Cabling </a></li>
+                                	<li><a href="security_solutions.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Security Solutions</a></li>
+                                    <li><a href="web_designing.html"><img src="images/red_arrow.png" border="0" hspace="4" /> Web Designing</a></li>
+                                  
+                                    
+                                    
+                                </ul>
+                            
+             </div></td>
+                </tr>
+              </table></td>
+            </tr>
+          </table>
+        </div>
+    </div>
+    <!--Content Ends Here--> 
+    
+    
+  <div class="content_bottom"></div>
+    <div class="footer">
+    	<table width="97%" border="0" align="center" cellpadding="0" cellspacing="0" style="margin-top:12px">
+      <tr>
+        <td width="81%" height="20" align="left" ><a href="index.html" class="footer_link">Home</a> | <a href="about_us.html" class="footer_link">About Us</a> | <a href="solutions.html" class="footer_link">Software Solutions</a> | <a href="products.html" class="footer_link">Products</a> | <a href="contact_us.html" class="footer_link">Contact Us</a></td>
+        <td width="19%" rowspan="2" align="right"> <a href="http://www.facebook.com/pages/Softlink-Systems/368284666526793?sk=info" target="_blank"><img src="images/fbook_icon.png" border="0" /></a> <a href="#"><img src="images/linkedin_icon.png" border="0" /></a> <a href="https://twitter.com/#!/softlinksystems" target="_blank"><img src="images/twitter_icon.png" border="0" /></a></td>
+      </tr>
+      <tr>
+        <td height="20" class="copyright">Copyright ©2012, Softlink Systems. | Designed by: <a href="http://www.bhoomiinfosolutions.com" target="_blank" class="design_link">Bhoomi Infosolutions</a></td>
+        </tr>
+    </table>
+  </div>
+    
+    </div>
+</body>
+</html>
