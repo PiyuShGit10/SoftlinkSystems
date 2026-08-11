@@ -723,21 +723,7 @@ body.no-scroll {
 }
 
 .service-card .arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #c0392b;
-  margin-top: 12px;
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: opacity 0.3s, transform 0.3s;
-}
-
-.service-card:hover .arrow {
-  opacity: 1;
-  transform: translateX(0);
+  display: none;
 }
 
 /* ---------- CTA Section ---------- */
